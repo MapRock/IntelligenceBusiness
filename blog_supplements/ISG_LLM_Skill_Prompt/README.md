@@ -22,7 +22,7 @@ Further reading:
 - [BI-Extended Enterprise Knowledge Graphs (July 2025)](https://eugeneasahara.com/2025/07/18/link_between_my_two_books/)
 - [Insight Function Array (August 2026)](https://eugeneasahara.com/2026/08/26/insight-function-array-how-the-insight-space-graph-notices-remembers-and-connects/)
 - [Updating Decision Data Points (October 2026)](https://eugeneasahara.com/2026/10/28/updating-decision-data-points-why-a-fast-semantic-layer-is-part-of-the-intelligence-loop/)
-- [*Enterprise Intelligence*](https://technicspub.com/enterprise-intelligence/), particularly the RAG and Graph Query Intent Templates sections and their accompanying Cypher templates.
+- *Enterprise Intelligence*, particularly the RAG and Graph Query Intent Templates sections and their accompanying [Cypher templates](https://github.com/MapRock/IntelligenceBusiness/tree/main/Cypher_Templates).
 
 ## 1. Set up the skill
 
@@ -108,9 +108,68 @@ No graph-wide exploration is required. Many invocations are simply requests for 
 
 ## 3. Implement subskills as query patterns
 
-The original Graph Query Intent Templates in *Enterprise Intelligence* contain sample utterances, a description, variables, and a parameterized query. A subskill uses the same organization. A modern implementation might store each subskill in a Markdown, JSON, or YAML file, or expose it as a typed tool.
+The original **Graph Query Intent Templates** in *Enterprise Intelligence* already provide a format for self-describing query patterns. The existing [Cypher_Templates directory](https://github.com/MapRock/IntelligenceBusiness/tree/main/Cypher_Templates) contains the original `.cql` and `.cyp` files. Start with these rather than introducing a new authoring format. Figure 10 in the book's Graph Query Intent Templates section illustrates the following example.
 
-For example, a proposed descriptor for `FindInsights` is:
+### 3.1 The original CQL metadata convention
+
+Each template can contain executable Cypher preceded by comments that explain how to exercise it. The following is the original `query_def_filter.cql` from the book's accompanying material:
+
+```cypher
+//Prompt: ["Find queries with a particular <<year>> and <<metric>>.","Query with sales amount for 2010" ]
+//Description: This is useful for finding QueryDef objects for a particular measure. Then use the OlapQueriesLib to run the query in Kyvos.
+//{"Variable":"<<year>>", "Prompt":"Year to search is a member of some date dimension. ex: 1998, 2023, 1997","Direction":"Input"}
+//{"Variable":"<<metric>>","Prompt":"Metric name of a measure of some cube.","Direction":"Input"}
+//{"Variable":"QueryDefHash","Description":"Query objects that match the filter", "Direction":"Output"}
+MATCH p=(met)-[m1:METRIC]-(n:QueryDef)-[:FILTER]-(m:Member) WHERE m.Name='<<year>>' AND met.Name="<<metric>>"
+RETURN n.Hash AS QueryDefHash
+```
+
+The reference to Kyvos and `OlapQueriesLib` in the original description is historical implementation context; the ISG Skill itself does not depend on that vendor or library.
+
+| Metadata | Purpose |
+|---|---|
+| `//Prompt:` | Example utterances for which this query is appropriate. These teach the LLM when to select the subskill. |
+| `//Description:` | A description of what the Cypher accomplishes and how its result may be exercised. |
+| `Variable` | Identifies an input placeholder (e.g., `<<year>>`) or a named output column (e.g., `QueryDefHash`). |
+| Variable-level `Prompt` | Guidance for interpreting and extracting the input value from the information request. |
+| Variable-level `Description` | Describes an output, or provides additional variable context when present. |
+| `Direction` | Identifies the variable as `Input` or `Output`. |
+| Cypher body | The declarative query executed by the subskill. |
+
+The file-level `Prompt` and variable-level `Prompt` have different purposes: the former identifies the appropriate query pattern; the latter explains how to supply one of its parameters. The output metadata explains what the returned table contains. Together, they provide much of the information needed to expose a CQL file as an LLM subskill.
+
+### 3.2 Implementing the template adapter
+
+An adapter between the original template catalog and an LLM tool-calling interface can follow this workflow:
+
+```text
+At initialization:
+    Read approved .cql and .cyp files from the template catalog.
+    Extract the file-level Prompt and Description comments.
+    Parse the variable JSON comments and separate inputs from outputs.
+    Validate the query body against the physical ISG schema.
+    Register each approved template as a named subskill.
+    Optionally index the example utterances for intent matching.
+
+During resolution:
+    Receive an information requirement from the RAG coordinator.
+    Select a template using its description and example utterances.
+    Use the variable-level prompts to extract candidate parameter values.
+    Resolve and validate values against the Data Catalog and schema.
+    Bind the input parameters and execute the authorized read-only query.
+    Return a table using the named output columns and their descriptions.
+    Append the observations or QueryDef references to the working context.
+```
+
+For example, `Query with sales amount for 2010` could select `query_def_filter.cql`, with `year = "2010"` and `metric` resolved to the governed name of the sales amount measure. The output is a table of `QueryDefHash` values that can be used to retrieve the associated observations or re-execute the analytical definitions.
+
+A production adapter should compile approved placeholders into native bound Cypher parameters (see Section 4.2), not interpolate untrusted text into the query. The original metadata does not always specify formal types, required fields, allowed values, or authorization rules; supply these through the runtime schema and configuration. Some older templates may also lack complete metadata, so validate and supplement them before registration. This is a proposed adapter design, not a claim that all original files already implement a modern tool contract.
+
+### 3.3 Extending the catalog with FindInsights
+
+A new `FindInsights` template can use the same CQL comment convention: file-level example prompts such as `What changed around October 12?`, a description of the retrieval, input variables for the insight types, date interval, and optional scope, and output variables describing the observations and QueryDef references. The skill resolves a sentiment such as `Change` to the applicable insight types and conditions before invoking the query.
+
+If a runtime requires a typed manifest, the adapter can generate one from the original metadata and supplemental configuration. The following is an illustrative **derived** descriptor, not a replacement for the CQL authoring convention:
 
 ```yaml
 name: FindInsights
@@ -138,7 +197,7 @@ queryPattern: find_insights
 output: observation_records
 ```
 
-This is an illustrative descriptor, not a specific vendor's skill manifest or executable API specification. Resolve the sentiment to insight types and applicable property conditions using the supplied catalog; resolve dimensional and metric references to authorized identities. Normalize date parameters and apply an enforced upper bound to `limit`. Omitted filters should be unrestricted within authorized scope, rather than silently becoming guesses.
+Resolve sentiment to insight types and applicable property conditions using the supplied catalog; resolve dimensional and metric references to authorized identities. Normalize date parameters and apply an enforced upper bound to `limit`. Omitted filters should be unrestricted within authorized scope, rather than silently becoming guesses.
 
 There are two different uses of vector embeddings:
 
