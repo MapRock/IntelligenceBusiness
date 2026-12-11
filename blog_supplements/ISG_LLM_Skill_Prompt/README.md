@@ -1,4 +1,3 @@
-[ISG_IMPLEMENTATION.md](https://github.com/user-attachments/files/36211572/ISG_IMPLEMENTATION.md)
 # Implementing the ISG Skill
 
 Companion to [`ISG_SKILL.md`](ISG_SKILL.md) and *Enterprise Intelligence* by Eugene Asahara (2024).
@@ -23,7 +22,7 @@ Further reading:
 - [BI-Extended Enterprise Knowledge Graphs (July 2025)](https://eugeneasahara.com/2025/07/18/link_between_my_two_books/)
 - [Insight Function Array (August 2026)](https://eugeneasahara.com/2026/08/26/insight-function-array-how-the-insight-space-graph-notices-remembers-and-connects/)
 - [Updating Decision Data Points (October 2026)](https://eugeneasahara.com/2026/10/28/updating-decision-data-points-why-a-fast-semantic-layer-is-part-of-the-intelligence-loop/)
-- *Enterprise Intelligence*, particularly the RAG and Graph Query Intent Templates sections and their accompanying Cypher templates.
+- [*Enterprise Intelligence*](https://technicspub.com/enterprise-intelligence/), particularly the RAG and Graph Query Intent Templates sections and their accompanying Cypher templates.
 
 ## 1. Set up the skill
 
