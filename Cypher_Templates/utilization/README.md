@@ -48,7 +48,7 @@ The new templates are illustrative and must be reconciled with the deployed sche
 
 ## Further Reading
 
-- *Enterprise Intelligence* (2024), particularly **The Insight Space Graph** (p. 271), **Prompt Enrichment**, **Query the ISG like any Other Ontology**, and **Graph Query Intent Templates** (p. 449).
+- *[Enterprise Intelligence](https://technicspub.com/enterprise-intelligence/)* (2024), particularly **The Insight Space Graph** (p. 271), **Prompt Enrichment**, **Query the ISG like any Other Ontology**, and **Graph Query Intent Templates** (p. 449).
 - [Insight Space Graph](https://eugeneasahara.com/2022/03/21/insight-space-graph/) — March 2022.
 - [Insight Function Array: How the Insight Space Graph Notices, Remembers, and Connects](https://eugeneasahara.com/2026/08/26/insight-function-array-how-the-insight-space-graph-notices-remembers-and-connects/) — August 2026; see “From a Transient Query to a Persisted QueryDef.”
 - [Updating Decision Data Points: Why a Fast Semantic Layer Is Part of the Intelligence Loop](https://eugeneasahara.com/2026/10/28/updating-decision-data-points-why-a-fast-semantic-layer-is-part-of-the-intelligence-loop/) — October 2026.
