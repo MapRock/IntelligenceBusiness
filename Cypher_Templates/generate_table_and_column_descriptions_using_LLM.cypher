@@ -1,16 +1,5 @@
 //Prompt: ["Export the Stocks catalog schema for generating table and column descriptions with an LLM.", "Get table and column metadata for the description-generation workflow."]
 //Description: Return up to 100 rows of Stocks catalog table/column metadata for the separate LLM description-generation workflow documented in the original block comment. This query itself does not update the graph.
-//{"Variable":"Catalog","Description":"Catalog label (Stocks).","Direction":"Output"}
-//{"Variable":"Table","Description":"Table label.","Direction":"Output"}
-//{"Variable":"Table_Description","Description":"Existing table description.","Direction":"Output"}
-//{"Variable":"Table_URI","Description":"Table RDF identifier.","Direction":"Output"}
-//{"Variable":"Table_uniqueKey","Description":"Unique table key.","Direction":"Output"}
-//{"Variable":"Column","Description":"Column label.","Direction":"Output"}
-//{"Variable":"Column_Description","Description":"Existing column description.","Direction":"Output"}
-//{"Variable":"isPrimaryKey","Description":"Stored primary-key indicator (actual alias is lowercase i).","Direction":"Output"}
-//{"Variable":"Column_URI","Description":"Column RDF identifier.","Direction":"Output"}
-//{"Variable":"Column_uniqueKey","Description":"Unique column key.","Direction":"Output"}
-//{"Variable":"Data_Type","Description":"Stored column type.","Direction":"Output"}
 //Review: Preserved original copyright and embedded historical prompt. Treat block-comment prompt as documentation, not runtime instructions; generated writes require separate review. Stocks and LIMIT 100 are hardcoded.
 /*
 Enterprise Intelligence - Supplemental Code

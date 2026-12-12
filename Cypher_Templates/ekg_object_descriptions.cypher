@@ -1,8 +1,5 @@
 //Prompt: ["Get EKG object descriptions for embeddings.", "Export QueryDef, Set and Filter text for semantic indexing."]
 //Description: Return text, node type and key for QueryDefs linked to Catalogs, Sets and Filters. The commented column branch is an optional export.
-//{"Variable":"text","Description":"Description to embed, with object context.","Direction":"Output"}
-//{"Variable":"node_type","Description":"First label of the source graph node.","Direction":"Output"}
-//{"Variable":"uniqueKey","Description":"QueryDefID for QueryDefs or uniqueKey for other objects; retain node_type with key.","Direction":"Output"}
 //Review: No vector search or embeddings are performed by this query; export may be large.
 /*
 Used to create a list for descriptions of objects in the EKG for LLM embeddings.

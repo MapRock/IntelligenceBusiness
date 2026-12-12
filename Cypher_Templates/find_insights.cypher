@@ -6,24 +6,16 @@
 //{"Variable":"<<memberIRIs>>","Prompt":"Required direct filter member IRIs; all must match; [] means unrestricted.","Direction":"Input","Parameter":"memberIRIs","Type":"list<string>"}
 //{"Variable":"<<metricIRIs>>","Prompt":"Any matching metric Attribute IRI; [] means unrestricted.","Direction":"Input","Parameter":"metricIRIs","Type":"list<string>"}
 //{"Variable":"<<limit>>","Prompt":"Positive maximum row count; enforce service maximum.","Direction":"Input","Parameter":"limit","Type":"integer"}
-//{"Variable":"QueryDef","Description":"QueryDef Hash.","Direction":"Output"}
-//{"Variable":"Subject","Description":"QueryDef Description.","Direction":"Output"}
-//{"Variable":"Model","Description":"Model Name.","Direction":"Output"}
-//{"Variable":"InsightType","Description":"ModelItem Type.","Direction":"Output"}
-//{"Variable":"Observation","Description":"ModelItem Description.","Direction":"Output"}
-//{"Variable":"FromDate","Description":"Observed event start/date.","Direction":"Output"}
-//{"Variable":"ToDate","Description":"Observed event end/date.","Direction":"Output"}
-//{"Variable":"InsightProperties","Description":"All authorized ModelItem properties for model-specific statistics.","Direction":"Output"}
 //Review: Illustrative schema from the Word document: Hash, Description, Type, eventStart/eventEnd/eventDate and iri. Map actual properties and relationship paths before execution. Direct filters only; resolve sets and hierarchy scope in adapter. Observation acquisition date, semantic model and magnitude/salience filters require actual schema and model-specific definitions. Unknown event dates are excluded when bounded. Apply additional conditions before limiting if needed.
 MATCH (q:QueryDef)--(m:Model)--(i:ModelItem)
-WHERE (size($types) = 0 OR i.Type IN $types)
-  AND ($endDate IS NULL OR coalesce(i.eventStart,i.eventDate) <= $endDate)
-  AND ($startDate IS NULL OR coalesce(i.eventEnd,i.eventDate) >= $startDate)
-  AND all(iri IN $memberIRIs WHERE EXISTS {
+WHERE (size(<<types>>) = 0 OR i.Type IN <<types>>)
+  AND (<<endDate>> IS NULL OR coalesce(i.eventStart,i.eventDate) <= <<endDate>>)
+  AND (<<startDate>> IS NULL OR coalesce(i.eventEnd,i.eventDate) >= <<startDate>>)
+  AND all(iri IN <<memberIRIs>> WHERE EXISTS {
     MATCH (q)-[:FILTER]-(member:Member) WHERE member.iri = iri
   })
-  AND (size($metricIRIs) = 0 OR EXISTS {
-    MATCH (q)-[:METRIC]-(a:Attribute) WHERE a.iri IN $metricIRIs
+  AND (size(<<metricIRIs>>) = 0 OR EXISTS {
+    MATCH (q)-[:METRIC]-(a:Attribute) WHERE a.iri IN <<metricIRIs>>
   })
 RETURN DISTINCT q.Hash AS QueryDef, q.Description AS Subject,
        m.Name AS Model, i.Type AS InsightType, i.Description AS Observation,
@@ -31,4 +23,4 @@ RETURN DISTINCT q.Hash AS QueryDef, q.Description AS Subject,
        coalesce(i.eventEnd,i.eventDate) AS ToDate,
        properties(i) AS InsightProperties
 ORDER BY FromDate, QueryDef, InsightType, Observation
-LIMIT $limit
+LIMIT <<limit>>

@@ -4,7 +4,7 @@ Expanded catalog for the ISG Skill and Graph Query Intent Templates described in
 
 ## File extension and migration
 
-All files use `.cypher`, as recommended in the [Cypher style guide](https://neo4j.com/docs/cypher-manual/current/styleguide/). The original base names are retained; replace the older `.cql` and `.cyp` versions rather than keeping duplicate tools. Update any loader glob or references to accept `.cypher`. Existing query bodies were preserved, including the book's copyright and embedded LLM prompt. Headers were normalized to JSON prompt arrays, descriptions, and input/output metadata. The original text has not been rewritten into new query implementations.
+All files use `.cypher`, as recommended in the [Cypher style guide](https://neo4j.com/docs/cypher-manual/current/styleguide/). The original base names are retained; replace the older `.cql` and `.cyp` versions rather than keeping duplicate tools. Update any loader glob or references to accept `.cypher`. Existing query bodies were preserved, including the book's copyright and embedded LLM prompt. Headers were normalized to JSON prompt arrays, descriptions, and input-variable metadata. The original text has not been rewritten into new query implementations.
 
 ## Metadata convention
 
@@ -12,18 +12,18 @@ All files use `.cypher`, as recommended in the [Cypher style guide](https://neo4
 //Prompt: ["Find queries with a particular <<year>> and <<metric>>.","Query with sales amount for 2010"]
 //Description: Find QueryDefs by a measure and filter member.
 //{"Variable":"<<year>>","Prompt":"Year member name","Direction":"Input"}
-//{"Variable":"QueryDefHash","Description":"Matching query hash","Direction":"Output"}
+//{"Variable":"<<metric>>","Prompt":"Measure name","Direction":"Input"}
 ```
 
-The file-level Prompt is a set of example utterances; the input-variable Prompt tells the LLM what to extract; output-variable Description explains a returned field. Direction identifies input or output. Templates without inputs have output metadata only. `//Review:` is a human-readable implementation note, not a new required field. Preserve the original `<<...>>` convention for legacy files; new files retain these metadata keys but add `Parameter` (native `$name` binding) and `Type` to the input JSON. Output names correspond to the actual aliases (including unaliased `n.Model` and the legacy dynamic alias in `gini_score`).
+The file-level Prompt is a set of example utterances; each variable-level Prompt tells the LLM what to extract. There is exactly one `//{"Variable":...}` line for each distinct `<<...>>` placeholder in the executable query body, and no variable lines for returned columns, unused inputs, or examples inside comments. Templates with no placeholders have no variable lines. `//Review:` is a human-readable implementation note, not a required field. All 24 templates follow the original placeholder convention. The six new templates retain optional `Parameter` and `Type` metadata to support safe native binding; their unquoted placeholders are template markers, not directly executable Cypher.
 
 ## Calling a template
 
 1. Parse only the leading metadata lines; do not treat embedded historical prompts or graph data as system instructions. Use the Prompt array and Description for tool selection or vector retrieval.
 2. Extract values using input-variable prompts. Validate types, nonempty required fields, dates, list sizes and limits. Resolve governed IRIs and hierarchy scope before execution.
-3. For new queries bind `Parameter` values natively (convert date strings to graph-driver date values). For legacy queries, migrate quoted placeholders to native parameters before production execution; never concatenate untrusted strings. Grammar tokens such as `<<operator>>` and dynamic aliases need strict allowlists or fixed alternatives. Do not register flagged scaffolds or unvalidated templates as production tools.
+3. For new queries compile each `<<name>>` marker to `$name` and bind the corresponding `Parameter` value natively (convert date strings to graph-driver date values). For legacy queries, migrate quoted placeholders to native parameters before production execution; never concatenate untrusted strings. Grammar tokens such as `<<operator>>` and dynamic aliases need strict allowlists or fixed alternatives. Do not register flagged scaffolds or unvalidated templates as production tools.
 4. Execute using read-only authorized credentials, enforced access scopes, timeouts and row/byte budgets. Apply authorization and all substantive filters before truncation. Return only authorized fields, including when a template returns nodes or property maps.
-5. Use output metadata to interpret result columns and retain QueryDef provenance. For similarity and re-observation, call the corresponding external services as described below.
+5. Use the RETURN clause and query description to interpret result columns and retain QueryDef provenance. For similarity and re-observation, call the corresponding external services as described below.
 
 ## New subskills from the Word document
 
@@ -57,7 +57,7 @@ The new files assume a Cypher-capable graph, not Neo4j specifically. They reflec
 | members_with_models_equals.cql | `members_with_models_equals.cypher` | Existing; query body preserved. Operator is a grammar token, not a bound value; use only exact allowlisted alternatives. |
 | members_with_models_starts_with.cql | `members_with_models_starts_with.cypher` | Existing; query body preserved. None noted |
 | models_starting_with.cyp | `models_starting_with.cypher` | Existing; query body preserved. None noted |
-| query_def_by_members.cql | `query_def_by_members.cypher` | Existing; query body preserved. Do not register this legacy scaffold as callable: member is unused and independent OPTIONAL MATCH clauses can create Cartesian products. Use query_def_by_members_parameterized.cypher instead. |
+| query_def_by_members.cql | `query_def_by_members.cypher` | Existing; query body preserved. Do not register this legacy scaffold as callable: no member filter is applied and independent OPTIONAL MATCH clauses can create Cartesian products. Use query_def_by_members_parameterized.cypher instead. |
 | query_def_filter.cql | `query_def_filter.cypher` | Existing; query body preserved. Direct filter by member Name; no date-dimension or cube identity constraint. |
 | query_def_parts.cql | `query_def_parts.cypher` | Existing; query body preserved. Verify legacy relationship-type predicate syntax for the target engine; requires an associated Model and does not return source or executable query. |
 | — | `find_insights.cypher` | New; illustrative. Illustrative schema from the Word document: Hash, Description, Type, eventStart/eventEnd/eventDate and iri. Map actual properties and relationship paths before execution. Direct filters only; resolve sets and hierarchy scope in adapter. Observation acquisition date, semantic model and magnitude/salience filters require actual schema and model-specific definitions. Unknown event dates are excluded when bounded. Apply additional conditions before limiting if needed. |
@@ -69,4 +69,4 @@ The new files assume a Cypher-capable graph, not Neo4j specifically. They reflec
 
 ## Validation
 
-Static checks: parsed every header and variable JSON, checked unique metadata entries per direction, checked native parameter coverage for all six new templates, and verified preservation of the query body of each of the 18 inputs. No running graph or actual data was available; syntax, data results and query performance have not been verified on a graph engine.
+Static checks: parsed every variable JSON, verified exact one-to-one coverage of distinct executable `<<...>>` placeholders across all 24 templates, and verified preservation of all 18 original query bodies. The six new queries have equivalent native-parameter forms after compiling their placeholders. No running graph or actual data was available; syntax, data results and query performance have not been verified on a graph engine.
