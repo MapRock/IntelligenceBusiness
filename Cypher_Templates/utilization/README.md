@@ -2,7 +2,7 @@
 
 This diagram illustrates how the [Graph Query Intent Templates](../) described in my book, *Enterprise Intelligence* (2024), can be exercised by an LLM as part of a Retrieval-Augmented Generation (RAG) process. The Cypher templates serve as subskills of a broader Insight Space Graph (ISG) Skill.
 
-![Exercising the Insight Space Graph in a RAG process: the LLM retrieves first-class business knowledge from the Knowledge Graph and Data Catalog, and previously acquired analytical observations from the ISG through the ISG Skill and Cypher query templates.](./exercising_the_insight_space_graph_in_rag.png)
+![Exercising the Insight Space Graph in a RAG process: the LLM retrieves first-class business knowledge from the Knowledge Graph and Data Catalog, and previously acquired analytical observations from the ISG through the ISG Skill and Cypher query templates.](./ISG_RAG.png)
 
 *Figure 1 — The ISG contributes the accumulated analytical experience of the enterprise to the resolution of a question.*
 
