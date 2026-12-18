@@ -15,7 +15,7 @@ The semantic layer should be the authoritative source for data security. In the 
 
 ![A QueryDef connected to an InflectionPoints Model and Date Member nodes](./isg-querydef-inflection-points.png)
 
-*Figure 1. From Enterprise Intelligence: a QueryDef and an InflectionPoints Model whose results are represented by Date Member nodes.*
+*Figure 1. From Enterprise Intelligence: a QueryDef and an InflectionPoints Model whose results are represented by Date Member nodes.Page 363 in *Enterprise Intelligence*. *
 
 For example, replace the stock filter in Figure 1 with Boston. Someone without access to Boston shouldn't discover these inflection points from a Date Member node. Securing just the QueryDef leaves other paths to the Model.
 
@@ -27,7 +27,7 @@ Figure 2 is an example from the book of a QueryDef derived from a SQL query. The
 
 ![A sales QueryDef linked to a date range, marital status member, sales territory column, and SalesAmount measure](./isg-querydef-sales-filters.png)
 
-*Figure 2. A SalesAmount query by SalesTerritoryKey, filtered by date range and MaritalStatus = M.* Page 387 in *Enterprise Intelligence*.
+*Figure 2. A SalesAmount query by SalesTerritoryKey, filtered by date range and MaritalStatus = M. Page 387 in *Enterprise Intelligence*.*
 
 | QueryDef element | Security dependency represented |
 | --- | --- |
