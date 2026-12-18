@@ -7,7 +7,7 @@ In my 2024 book, *Enterprise Intelligence*, I describe the Insight Space Graph (
 
 This document is an addendum to the Security section of *Enterprise Intelligence* (page 468). Recent discussions with my colleagues at [Kyvos](https://www.kyvosinsights.com/) prompted me to harden and post this subject. Kyvos is the high-performance semantic layer I recommend in the book as a foundation for AI in BI; it is the example semantic layer throughout this document.
 
-Neo4j's newer security features, reusable SecurityScope nodes, and secured ISG skills suggest an approach to implementing the ISG without replicating the entire security engine of the semantic layer. The architecture described here is a proposal, not a description of existing or planned Kyvos product functionality.
+Neo4j's newer security features, reusable SecurityScope nodes, and secured [ISG skills](https://github.com/MapRock/IntelligenceBusiness/tree/main/blog_supplements/ISG_LLM_Skill_Prompt) suggest an approach to implementing the ISG without replicating the entire security engine of the semantic layer. The architecture described here is a proposal, not a description of existing or planned Kyvos product functionality.
 
 ## The problem with securing insights
 
