@@ -23,11 +23,11 @@ The Date Members might participate in thousands of other models. What needs to b
 
 ## Deriving security dependencies from a QueryDef
 
-Figure 2 is an example from the book of a QueryDef derived from a SQL query. The QueryDef is linked to Filter, Column, and Model nodes. The Select (DICED_BY) and Measures (MEASURE_OF) relationships identify columns; Filter components can also identify specific members or ranges. Page 387 in *Enterprise Intelligence*.
+Figure 2 is an example from the book of a QueryDef derived from a SQL query. The QueryDef is linked to Filter, Column, and Model nodes. The Select (DICED_BY) and Measures (MEASURE_OF) relationships identify columns; Filter components can also identify specific members or ranges. 
 
 ![A sales QueryDef linked to a date range, marital status member, sales territory column, and SalesAmount measure](./isg-querydef-sales-filters.png)
 
-*Figure 2. A SalesAmount query by SalesTerritoryKey, filtered by date range and MaritalStatus = M.*
+*Figure 2. A SalesAmount query by SalesTerritoryKey, filtered by date range and MaritalStatus = M.* Page 387 in *Enterprise Intelligence*.
 
 | QueryDef element | Security dependency represented |
 | --- | --- |
