@@ -65,7 +65,7 @@ A trend may depend on all observations in its period. An outlier or ranking can 
 
 ![A time-series QueryDef connected to statistical, inflection point, and dominant frequency Models and ModelItems](./isg-querydef-multiple-models.png)
 
-*Figure 4. A single time-series QueryDef with Statistics, InflectionPoints, and Dominant Frequency models. The original figure’s ticker annotation and member label differ; the model structure is what is relevant here.*
+*Figure 4. A single time-series QueryDef with Statistics, InflectionPoints, and Dominant Frequency models. The original figure’s ticker annotation and member label differ; the model structure is what is relevant here. Page 366 in Enterprise Intelligence.*
 
 Figure 4 shows several Models of one QueryDef. The Dominant Frequency Model includes ModelItems, and the Close Column leads directly to those items without passing through the QueryDef.
 
